@@ -1,0 +1,127 @@
+/* Shared look for Time Register (body.tr) and Creditor Register (body.cr). CSS only: no images to download. */
+body.tr,body.cr{
+  --ink:#171a3a; --soft:#4a5176; --hair:#dfe1f4; --panel:#fff; --panel2:#f4f4fd; --page:#eef0ff; --accent:#5536e0; --accent-soft:#ece8ff; --on-accent:#fff;
+  --g1:#3a1fb8; --g2:#7a22c4; --g3:#b8186a;
+  --glow1:#8b7bff66; --glow2:#ff7ac255; --glow3:#2fd3c955; --glow4:#ffb84d4d;
+  --elev:0 1px 2px #1c1a5012,0 10px 28px #2b208017;
+  /* Time Register names */
+  --bg:var(--page); --surface:var(--panel); --surface2:var(--panel2); --text:var(--ink); --muted:var(--soft); --line:var(--hair); --brand:var(--accent); --brand-soft:var(--accent-soft);
+  --shadow:var(--elev); --hero:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));
+  /* Creditor Register names */
+  --card:var(--panel); --t:var(--ink); --m:var(--soft); --l:var(--hair); --p:var(--accent); --p2:var(--g2); --sh:var(--elev);
+  font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--page); min-height:100dvh;
+}
+@media (prefers-color-scheme:dark){
+  body.tr,body.cr{
+    --ink:#f0f1ff; --soft:#b4b9de; --hair:#333862; --panel:#191c38; --panel2:#222648; --page:#0d0f22; --accent:#b4a2ff; --accent-soft:#2d2660; --on-accent:#160b45;
+    --g1:#2a1785; --g2:#5c1a96; --g3:#8c1452;
+    --glow1:#6d5cff45; --glow2:#e0408f2e; --glow3:#14b8a62b; --glow4:#f59e0b1f;
+    --elev:0 1px 2px #0008,0 10px 28px #0006;
+  }
+}
+/* Fixed gradient mesh on its own layer, so scrolling stays smooth on phones */
+body.tr::before,body.cr::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(55% 40% at 0% 0%,var(--glow1),transparent 70%),radial-gradient(50% 38% at 100% 12%,var(--glow2),transparent 70%),
+    radial-gradient(60% 40% at 0% 78%,var(--glow3),transparent 70%),radial-gradient(55% 38% at 100% 100%,var(--glow4),transparent 70%),var(--page)}
+body.tr input,body.tr select,body.tr textarea,body.tr button,body.cr input,body.cr select,body.cr textarea,body.cr button{font-family:inherit}
+body.tr button,body.cr button{touch-action:manipulation}
+
+/* ===== Time Register ===== */
+body.tr .top{background:var(--hero);color:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 6px 20px #2b208033}
+body.tr .top .logo{background:#ffffff2b}
+body.tr .avatar{background:#fff;color:#3a1fb8;box-shadow:0 0 0 3px #ffffff55}
+body.tr main{padding-top:14px}
+body.tr .nav button{--c:#5536e0}
+body.tr #tab5{--c:#0a7d55} body.tr #tab2{--c:#b45309} body.tr #tab6{--c:#c0186a} body.tr #tab3{--c:#0369a1} body.tr #tab4{--c:#7a22c4}
+body.tr .nav .ic{width:34px;height:34px;padding:7px;border-radius:12px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+body.tr .nav button[aria-selected="true"]{background:color-mix(in srgb,var(--c) 12%,var(--panel));color:var(--ink)}
+body.tr .nav button[aria-selected="true"] .ic{background:var(--c);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 45%,transparent)}
+@media (prefers-color-scheme:dark){
+  body.tr .nav button{--c:#b4a2ff} body.tr #tab5{--c:#4ade9f} body.tr #tab2{--c:#fbbf55} body.tr #tab6{--c:#ff86bd} body.tr #tab3{--c:#67c7ff} body.tr #tab4{--c:#d29bff}
+  body.tr .nav button[aria-selected="true"] .ic{color:#12142b}
+}
+body.tr .card,body.tr .tile,body.tr .stat,body.tr .tablewrap,body.tr details.cl,body.tr .wrow,body.tr .mg{border:1px solid var(--hair)}
+body.tr .card h2::before{content:"";display:inline-block;width:6px;height:1em;border-radius:3px;margin-right:9px;vertical-align:-.15em;background:var(--hero)}
+body.tr .hero{box-shadow:0 14px 34px #4a1fb84d}
+body.tr .hero:has(.pill.in){background:linear-gradient(135deg,#065f46,#0f766e 55%,#1d4ed8)}
+body.tr .big{min-height:112px;border-radius:26px}
+body.tr .big .ic{width:50px;height:50px;padding:11px;border-radius:50%;background:#ffffff30}
+body.tr .big.in{background:linear-gradient(145deg,#0b8a4a,#0b6b63);box-shadow:0 10px 24px #0b8a4a55}
+body.tr .big.out{background:linear-gradient(145deg,#d92d4b,#a51266);box-shadow:0 10px 24px #d92d4b55}
+body.tr .big:disabled{box-shadow:none}
+body.tr .tile,body.tr .stat{--c:#5536e0;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 17%,var(--panel)),var(--panel) 75%);border-color:color-mix(in srgb,var(--c) 30%,var(--hair))}
+body.tr .tile:nth-child(2),body.tr .stat:nth-child(2){--c:#0d9488}
+body.tr .stat:nth-child(3){--c:#ea580c} body.tr .stat:nth-child(4){--c:#c0186a} body.tr .stat:nth-child(5){--c:#0284c7} body.tr .stat:nth-child(6){--c:#7a22c4}
+body.tr .stat .si{background:var(--c);color:#fff}
+body.tr .tile .k .ic{color:var(--c)}
+body.tr th{background:var(--accent-soft);color:var(--ink)}
+body.tr .btn{background:var(--hero);color:#fff;box-shadow:0 6px 16px #5536e040}
+body.tr .btn.ghost{background:var(--panel);color:var(--ink);box-shadow:none;border-color:var(--hair)}
+body.tr .btn.danger{background:var(--panel);color:var(--out);box-shadow:none}
+body.tr .qc.on,body.tr .seg button.on{background:var(--hero);color:#fff;border-color:transparent}
+body.tr .manualbtn{background:var(--panel);border:1.5px solid var(--hair);box-shadow:var(--elev);color:var(--accent)}
+body.tr input,body.tr select,body.tr textarea{border-color:var(--hair)}
+body.tr input[type=date],body.tr input[type=time]{min-width:0;-webkit-appearance:none;appearance:none}
+body.tr .loginpage{background:radial-gradient(60% 40% at 90% 5%,#ff7ac299,transparent 70%),radial-gradient(60% 45% at 0% 100%,#2fd3c988,transparent 70%),var(--hero)}
+body.tr .dlg .dhead h2{color:var(--accent)}
+/* thin progress bar while the server is answering */
+#busybar{position:fixed;left:0;top:0;height:4px;width:100%;z-index:80;pointer-events:none;opacity:0;background:linear-gradient(90deg,#2fd3c9,#ffb84d,#ff5fa8,#2fd3c9);background-size:200% 100%}
+body.busy #busybar{opacity:1;animation:busy 1s linear infinite}
+@keyframes busy{to{background-position:-200% 0}}
+@media (max-width:799px){
+  body.tr .nav{gap:0;padding-left:4px;padding-right:4px;box-shadow:0 -8px 24px #1c1a5022;border-radius:22px 22px 0 0}
+  body.tr .nav button{flex:1 1 0;min-width:0;padding:6px 0;font-size:.66rem;background:none;letter-spacing:-.01em}
+  body.tr .nav button[aria-selected="true"]{background:none}
+  body.tr main{padding-left:12px;padding-right:12px}
+  body.tr .btn.sm,body.tr .qc{min-height:44px}
+}
+
+body.tr .nav .ns{display:none}
+@media (max-width:799px){body.tr .nav .nf{display:none}body.tr .nav .ns{display:inline}}
+
+/* ===== Creditor Register ===== */
+body.cr #nav{background:var(--hero)}
+body.cr #nav .brand,body.cr #nav .nv{color:#fff}
+body.cr #nav .nv.on{background:#fff;color:#3a1fb8}
+body.cr .hero{background:var(--hero);box-shadow:0 14px 34px #4a1fb84d}
+body.cr button:not(.alt):not(.sm):not(.help):not(.nv):not(#tabs button):not(.qa button){background:var(--hero);color:#fff}
+body.cr button.alt{background:var(--panel)}
+body.cr .card,body.cr .qa button{--c:#5536e0;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 17%,var(--panel)),var(--panel) 75%);border:1px solid color-mix(in srgb,var(--c) 30%,var(--hair))}
+body.cr .card:nth-child(2),body.cr .qa button:nth-child(2){--c:#0d9488}
+body.cr .card:nth-child(3),body.cr .qa button:nth-child(3){--c:#ea580c}
+body.cr .card:nth-child(4){--c:#c0186a} body.cr .card:nth-child(5){--c:#0284c7}
+body.cr .qa button{color:var(--ink)}
+body.cr .qa svg{width:42px;height:42px;padding:9px;border-radius:14px;background:var(--c);color:#fff}
+body.cr .box,body.cr details{border:1px solid var(--hair)}
+body.cr th{background:var(--accent-soft);color:var(--ink)}
+body.cr .pill.Credit{background:#c81e45} body.cr .pill.Repayment{background:#0f7a3d}
+body.cr .logo{background:var(--hero)}
+@media (max-width:760px){
+  body.cr .ph{background:var(--hero);color:#fff;border-radius:20px;padding:14px 16px;box-shadow:var(--elev)}
+  body.cr .ph p{color:#ffffffe0}
+  body.cr .help{background:#fff;color:#3a1fb8}
+  body.cr #tabs{border-radius:22px 22px 0 0;box-shadow:0 -8px 24px #1c1a5022}
+  body.cr #tabs button{--c:#5536e0;font-weight:700}
+  body.cr #tabs button:nth-child(2){--c:#0369a1} body.cr #tabs button:nth-child(3){--c:#c0186a} body.cr #tabs button:nth-child(4){--c:#0a7d55} body.cr #tabs button:nth-child(5){--c:#b45309}
+  body.cr #tabs svg{width:34px;height:34px;padding:6px;border-radius:12px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+  body.cr #tabs button.on{color:var(--ink)}
+  body.cr #tabs button.on svg{background:var(--c);color:#fff}
+}
+@media (max-width:760px) and (prefers-color-scheme:dark){
+  body.cr #tabs button{--c:#b4a2ff} body.cr #tabs button:nth-child(2){--c:#67c7ff} body.cr #tabs button:nth-child(3){--c:#ff86bd} body.cr #tabs button:nth-child(4){--c:#4ade9f} body.cr #tabs button:nth-child(5){--c:#fbbf55}
+  body.cr #tabs button.on svg{color:#12142b}
+}
+
+/* ===== phone overflow fixes ===== */
+body.tr .stack{grid-template-columns:minmax(0,1fr)}
+@media (max-width:1099px){
+  body.tr .paytable tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  body.tr .paytable input,body.tr .paytable select{width:100%!important;min-width:0}
+  body.tr .paytable td:last-child{grid-column:1/-1}
+  body.tr .paytable td:last-child::before{display:none}
+  body.tr .paytable .acts{flex-direction:row}
+  body.tr .paytable .acts .btn{flex:1}
+}
+@media (max-width:420px){body.tr .filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.tr .filters label{min-width:0}}
+
+@media (max-width:420px){body.tr .stat b{font-size:1.3rem}}

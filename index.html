@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0b2545" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#3a1fb8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a1785" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,6 +15,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Time Register</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -320,8 +321,10 @@ details.rng{margin:6px 0 10px;padding:6px 12px;background:var(--surface);border-
 .blk.p{left:56px;right:38%;cursor:pointer}.blk.r{left:calc(62% + 4px);right:6px}.blk.ov{outline:2px dashed var(--out)}
 .nowl{position:absolute;left:48px;right:0;height:2px;background:var(--out);z-index:2}
 </style>
+<link rel="stylesheet" href="theme.css?v=1">
 </head>
-<body>
+<body class="tr">
+<div id="busybar"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v.01M18 14v.01"/></symbol>
@@ -371,12 +374,12 @@ details.rng{margin:6px 0 10px;padding:6px 12px;background:var(--surface);border-
   </header>
 
   <nav class="nav" role="tablist" aria-label="Sections">
-    <button role="tab" id="tab1" aria-selected="true" aria-controls="p1"><svg class="ic"><use href="#i-clock"/></svg><span>Time Register</span></button>
-    <button role="tab" id="tab5" aria-selected="false" aria-controls="p5"><svg class="ic"><use href="#i-cash"/></svg><span>Cash Closure</span></button>
-    <button role="tab" id="tab6" aria-selected="false" aria-controls="p6"><svg class="ic"><use href="#i-calendar"/></svg><span>Upcoming Schedule</span></button>
-    <button role="tab" id="tab2" aria-selected="false" aria-controls="p2"><svg class="ic"><use href="#i-chart"/></svg><span>Working Hours</span></button>
-    <button role="tab" id="tab3" aria-selected="false" aria-controls="p3" hidden><svg class="ic"><use href="#i-users"/></svg><span>Employees</span></button>
-    <button id="tab4" type="button" hidden title="Open the Creditor Register" onclick="location.href='creditor/'"><svg class="ic"><use href="#i-wallet"/></svg><span>Creditor Register</span></button>
+    <button role="tab" id="tab1" aria-selected="true" aria-controls="p1"><svg class="ic"><use href="#i-clock"/></svg><span class="nf">Time Register</span><span class="ns">Today</span></button>
+    <button role="tab" id="tab5" aria-selected="false" aria-controls="p5"><svg class="ic"><use href="#i-cash"/></svg><span class="nf">Cash Closure</span><span class="ns">Cash</span></button>
+    <button role="tab" id="tab6" aria-selected="false" aria-controls="p6"><svg class="ic"><use href="#i-calendar"/></svg><span class="nf">Upcoming Schedule</span><span class="ns">Schedule</span></button>
+    <button role="tab" id="tab2" aria-selected="false" aria-controls="p2"><svg class="ic"><use href="#i-chart"/></svg><span class="nf">Working Hours</span><span class="ns">Hours</span></button>
+    <button role="tab" id="tab3" aria-selected="false" aria-controls="p3" hidden><svg class="ic"><use href="#i-users"/></svg><span class="nf">Employees</span><span class="ns">Team</span></button>
+    <button id="tab4" type="button" hidden title="Open the Creditor Register" onclick="location.href='creditor/'"><svg class="ic"><use href="#i-wallet"/></svg><span class="nf">Creditor Register</span><span class="ns">Creditor</span></button>
   </nav>
 
   <main>
@@ -622,7 +625,13 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=n=>'<svg class="ic"><use href="#i-'+n+'"/></svg>';
 
+let pending=0;
 async function call(action,params){
+  pending++; document.body.classList.add('busy');
+  try{return await send(action,params)}
+  finally{if(!--pending) document.body.classList.remove('busy')}
+}
+async function send(action,params){
   let r,j;
   try{r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({action:action,token:TOKEN},params||{}))});}
   catch(e){throw new Error('Could not reach the server. Check your connection and try again.');}
