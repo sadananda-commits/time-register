@@ -225,7 +225,7 @@ dialog::backdrop{background:rgba(8,14,26,.6)}
 
 .badge.Holiday{background:#e8e1fb;color:#5b2a86}.chip.h{background:#e8e1fb;color:#5b2a86}
 @media (prefers-color-scheme:dark){.badge.Holiday,.chip.h{background:#2e1f45;color:#d3b3f5}}
-@media (min-width:800px){.cards{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:800px){.cards{grid-template-columns:repeat(3,1fr)}}
 .opts{display:flex;flex-wrap:wrap;gap:8px 20px}.opts label{flex-direction:row;align-items:center;gap:8px;font-weight:600;color:var(--text)}
 .opts input[type=checkbox]{width:20px;height:20px;min-height:0}
 .scroll{max-height:40vh;overflow:auto;border:1.5px solid var(--line);border-radius:14px;padding:4px 12px}
@@ -250,6 +250,35 @@ details.cl{background:var(--surface);border-radius:14px;box-shadow:var(--shadow)
 details.cl summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;padding:13px 0;color:var(--text)}
 .cl .ct{font-weight:800}.cbk{padding-bottom:12px}.cbk div{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}
 .cbk .btn{margin-top:8px}
+
+/* ---------- Hourly price + payment details ---------- */
+.ratebox{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.ratebox label{flex:1;min-width:160px;max-width:240px}
+.subtabs{display:flex;gap:6px;border-bottom:1.5px solid var(--line)}
+.subtabs button{border:0;background:none;padding:10px 14px;font-weight:800;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px;min-height:44px}
+.subtabs button[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
+.paytable input,.paytable select{padding:8px;min-width:0;min-height:42px}
+.paytable input:disabled,.paytable select:disabled{opacity:1;color:var(--text);background:transparent;border-color:transparent}
+.paytable .num{font-weight:800;white-space:nowrap}
+.paytable small{display:block;color:var(--warn);font-weight:700;font-size:.76rem;white-space:normal}
+.paytable small button{border:0;background:none;padding:0;color:var(--brand);font-weight:800;cursor:pointer;text-decoration:underline}
+.paytable .acts{display:flex;flex-direction:column;gap:6px}
+.paytable .acts .btn{margin:0}
+@media (min-width:1100px){
+  main.wide{max-width:1240px}
+  .paytable th,.paytable td{padding:10px 6px;vertical-align:middle}
+  .paytable th{font-size:.72rem}
+  .paytable td:first-child{min-width:170px}
+  .paytable input[type=date]{width:142px}
+}
+@media (max-width:1099px){
+  table.paytable,.paytable tbody,.paytable td{display:block}
+  .paytable thead{display:none}
+  .paytable tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
+  .paytable td{border:0;padding:0}
+  .paytable td::before{content:attr(data-l);display:block;font-size:.76rem;font-weight:700;color:var(--muted)}
+  .paytable td.empty{grid-column:1/-1}
+}
 
 .wd{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);font-size:.74rem;font-weight:800;vertical-align:middle}
 .wd.we{color:var(--out)}
@@ -425,7 +454,12 @@ details.rng{margin:6px 0 10px;padding:6px 12px;background:var(--surface);border-
         <label id="fEmpWrap" class="wide" hidden>Employee <select id="fEmp"></select></label>
         <div class="frow"><button class="btn" id="fApply">Apply filters</button><button class="btn ghost" id="fReset">Reset filters</button></div>
       </div></div>
+      <div class="card ratebox">
+        <label>Hourly price (DKK) <input type="number" id="rate" min="0" step="0.01" inputmode="decimal" value="80" disabled></label>
+        <button class="btn" id="rateSave" hidden>Save price</button>
+      </div>
       <div class="cards">
+        <div class="stat"><span class="si"><svg class="ic"><use href="#i-wallet"/></svg></span><b id="sAmount">–</b><span class="l" id="sAmountSub">Amount</span></div>
         <div class="stat"><span class="si"><svg class="ic"><use href="#i-clock"/></svg></span><b id="sTotal">–</b><span class="l">Total hours worked</span></div>
         <div class="stat"><span class="si"><svg class="ic"><use href="#i-calendar"/></svg></span><b id="sDays">–</b><span class="l">Days worked</span></div>
         <div class="stat"><span class="si"><svg class="ic"><use href="#i-trend"/></svg></span><b id="sAvg">–</b><span class="l">Average hours per day</span></div>
@@ -445,6 +479,11 @@ details.rng{margin:6px 0 10px;padding:6px 12px;background:var(--surface);border-
 
     <!-- Tab 3 -->
     <section id="p3" role="tabpanel" aria-labelledby="tab3" class="stack" hidden>
+      <div class="subtabs" role="tablist" aria-label="Employee sections">
+        <button role="tab" id="subList" aria-selected="true" aria-controls="empList">Employee list</button>
+        <button role="tab" id="subPay" aria-selected="false" aria-controls="empPay">Payment Details</button>
+      </div>
+      <div id="empList" role="tabpanel" aria-labelledby="subList" class="stack">
       <div class="card">
         <h2>Add employee</h2>
         <div class="addform">
@@ -460,6 +499,16 @@ details.rng{margin:6px 0 10px;padding:6px 12px;background:var(--surface);border-
           <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="empBody"></tbody>
         </table>
+      </div>
+      </div>
+      <div id="empPay" role="tabpanel" aria-labelledby="subPay" class="stack" hidden>
+        <div><button class="btn" id="payAdd">Add line</button></div>
+        <div class="tablewrap">
+          <table class="paytable">
+            <thead><tr><th>Employee</th><th>From Date</th><th>To date</th><th>Number of hours</th><th>Per hour</th><th>Amount</th><th>Status of Payment</th><th>Paid on</th><th>Save</th></tr></thead>
+            <tbody id="payBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
@@ -656,7 +705,8 @@ function showTab(n){
   [1,2,3,5,6].forEach(i=>{$('tab'+i).setAttribute('aria-selected',i===n);$('p'+i).hidden=i!==n});
   window.scrollTo(0,0);
   if(n===2&&!reportLoaded){setRange('month')}
-  if(n===3) loadEmployees();
+  if(n===3){loadEmployees(); if(!$('empPay').hidden) loadPayments()}
+  setWide();
   if(n===5) initCash();
   if(n===6) initSch();
 }
@@ -681,9 +731,11 @@ document.querySelectorAll('.qc').forEach(b=>b.addEventListener('click',()=>setRa
 async function loadReport(){
   const from=$('fFrom').value, to=$('fTo').value;
   $('tbody').innerHTML='<tr><td colspan="6" class="empty">Loading…</td></tr>';
+  totalMs=null; showAmount();
   try{
     const r=await call('report',{from,to,email:$('fEmp').value||'all'});
     days=r.days; reportLoaded=true;
+    totalMs=r.summary.totalMs; if(r.rate!=null){savedRate=r.rate; $('rate').value=r.rate; $('rate').disabled=!ME.admin} showAmount();
     $('sTotal').textContent=r.summary.total; $('sDays').textContent=r.summary.daysWorked;
     $('sAvg').textContent=r.summary.average; $('sInc').textContent=r.summary.incomplete; $('sHol').textContent=r.summary.holidays||0;
     $('sIncBox').classList.toggle('alert',r.summary.incomplete>0);
@@ -725,6 +777,25 @@ $('tbody').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.t
 $('sortDate').addEventListener('click',()=>{sortDesc=!sortDesc;renderTable()});
 $('fApply').addEventListener('click',loadReport);
 $('fReset').addEventListener('click',()=>{$('fEmp').value='all';setRange('month')});
+
+/* ---- Hourly price ---- */
+let totalMs=null, savedRate=null;
+const dkk=n=>n.toLocaleString('da-DK',{minimumFractionDigits:2,maximumFractionDigits:2})+' DKK';
+const round2=x=>Math.round((x+Number.EPSILON)*100)/100;
+function showAmount(){
+  const v=$('rate').value, rate=Number(v);
+  if(totalMs==null||v===''||!(rate>=0)){$('sAmount').textContent='–';$('sAmountSub').textContent='Amount';return}
+  const h=round2(totalMs/3600000);
+  $('sAmount').textContent=dkk(round2(h*rate));
+  $('sAmountSub').textContent='Amount: '+h.toFixed(2)+' h × '+rate+(ME&&ME.admin&&rate!==savedRate?' (price not saved)':'');
+}
+$('rate').addEventListener('input',showAmount);
+$('rateSave').addEventListener('click',async()=>{
+  const b=$('rateSave'); b.disabled=true;
+  try{const r=await call('saveRate',{rate:$('rate').value}); savedRate=r.rate; $('rate').value=r.rate; showAmount(); toast('Hourly price saved.','ok')}
+  catch(e){toast(e.message,'err')}
+  b.disabled=false;
+});
 
 /* ---- Manual entry ---- */
 function resetAdd(){const d=$('mDate').value;$('aInDate').value=d;$('aOutDate').value=d;$('aInTime').value='';$('aOutTime').value=''}
@@ -1212,6 +1283,113 @@ $('nAdd').addEventListener('click',async()=>{
   b.disabled=false;
 });
 
+/* ---- Payment details (administrators) ---- */
+let pays=[], payRate=80;
+function setWide(){document.querySelector('main').classList.toggle('wide',!$('p3').hidden&&!$('empPay').hidden)}
+function showSub(pay){
+  $('subList').setAttribute('aria-selected',!pay); $('subPay').setAttribute('aria-selected',pay);
+  $('empList').hidden=pay; $('empPay').hidden=!pay; setWide();
+  if(pay) loadPayments();
+}
+$('subList').addEventListener('click',()=>showSub(false));
+$('subPay').addEventListener('click',()=>showSub(true));
+const payMsg=m=>'<tr><td colspan="9" class="empty">'+esc(m)+'</td></tr>';
+/* Lines still being typed or edited survive switching tabs. */
+async function loadPayments(){
+  const open=pays.filter(r=>r.edit);
+  if(!open.length) $('payBody').innerHTML=payMsg('Loading…');
+  $('payAdd').disabled=true;
+  try{
+    const d=await call('listPayments');
+    payRate=d.rate;
+    const editing=pays.filter(r=>r.edit);
+    pays=d.rows.map(r=>editing.find(o=>o.id===r.id)||r).concat(editing.filter(o=>!o.id));
+    renderPay(); $('payAdd').disabled=false;
+  }catch(e){ if(!open.length) $('payBody').innerHTML=payMsg(e.message); toast(e.message,'err'); }
+}
+function payCalc(r){
+  if(r.hours==null) return {h:'–',a:'–'};
+  const rate=Number(r.rate);
+  return {h:r.hours.toFixed(2),a:r.rate!==''&&rate>=0?dkk(round2(r.hours*rate)):'–'};
+}
+function payNotes(r){
+  let n='';
+  if(r.loading) n+='<small>Calculating…</small>';
+  if(r.id&&r.currentHours!=null&&r.hours!=null&&r.currentHours!==r.hours)
+    n+='<small>Time log now shows '+r.currentHours.toFixed(2)+' h'+(r.edit?' <button data-p="refresh">Use it</button>':'')+'</small>';
+  if(r.incomplete) n+='<small>'+r.incomplete+' incomplete registration(s) not counted</small>';
+  return n;
+}
+function renderPay(){
+  if(!pays.length){$('payBody').innerHTML=payMsg('No payment lines yet. Choose “Add line” to create one.');return}
+  $('payBody').innerHTML=pays.map((r,i)=>{
+    const off=r.edit&&!r.busy?'':' disabled', c=payCalc(r);
+    const who=[['all','All employees']].concat(employees.map(e=>[e.email,e.name]));
+    if(!who.some(w=>w[0]===r.email)) who.push([r.email,r.email+' (inactive)']);
+    const opt=(v,t,s)=>'<option value="'+esc(v)+'"'+(v===s?' selected':'')+'>'+esc(t)+'</option>';
+    const td=(label,html,cls)=>'<td data-l="'+label+'"'+(cls?' class="'+cls+'"':'')+'>'+html+'</td>';
+    const inp=(f,type,label,extra)=>'<input type="'+type+'" data-f="'+f+'" aria-label="'+label+'" value="'+esc(r[f])+'"'+(extra||'')+off+'>';
+    return '<tr data-i="'+i+'">'+
+      td('Employee','<select data-f="email" aria-label="Employee"'+off+'>'+who.map(w=>opt(w[0],w[1],r.email)).join('')+'</select>')+
+      td('From Date',inp('from','date','From date'))+
+      td('To date',inp('to','date','To date'))+
+      td('Number of hours','<span class="p-h">'+c.h+'</span>'+payNotes(r),'num')+
+      td('Per hour',inp('rate','number','Price per hour',' min="0" step="0.01" style="width:84px"'))+
+      td('Amount','<span class="p-a">'+c.a+'</span>','num')+
+      td('Status of Payment','<select data-f="status" aria-label="Status of payment"'+off+'>'+opt('OUTSTANDING','OUTSTANDING',r.status)+opt('PAID','PAID',r.status)+'</select>')+
+      td('Paid on',inp('paidOn','date','Paid on (optional)'))+
+      td('Save','<div class="acts">'+(r.edit?
+        '<button class="btn sm" data-p="save"'+(r.busy||r.loading?' disabled':'')+'>Save</button><button class="btn ghost sm" data-p="cancel"'+(r.busy?' disabled':'')+'>'+(r.id?'Cancel':'Remove')+'</button>':
+        '<button class="btn ghost sm" data-p="edit">Edit</button>')+'</div>')+'</tr>';
+  }).join('');
+}
+async function previewPay(r){
+  r.seq=(r.seq||0)+1; const seq=r.seq;
+  r.incomplete=0; r.currentHours=null;
+  const o=r.orig;
+  if(o&&o.email===r.email&&o.from===r.from&&o.to===r.to){r.hours=o.hours;r.currentHours=o.currentHours;r.incomplete=o.incomplete;r.refresh=false;r.loading=false;renderPay();return}
+  r.hours=null; r.loading=!!(r.from&&r.to&&r.from<=r.to); renderPay();
+  if(!r.loading){ if(r.from&&r.to) toast('The From date must be on or before the To date.','err'); return }
+  try{
+    const p=await call('previewPayment',{email:r.email,from:r.from,to:r.to});
+    if(seq!==r.seq) return;
+    r.hours=p.hours; r.incomplete=p.incomplete;
+  }catch(e){ if(seq!==r.seq) return; toast(e.message,'err') }
+  r.loading=false; renderPay();
+}
+$('payAdd').addEventListener('click',()=>{
+  pays.push({id:'',email:'all',from:'',to:'',hours:null,rate:payRate,status:'OUTSTANDING',paidOn:'',edit:true});
+  renderPay();
+});
+$('payBody').addEventListener('input',e=>{
+  const tr=e.target.closest('tr[data-i]'), f=e.target.dataset.f; if(!tr||!f) return;
+  const r=pays[tr.dataset.i]; r[f]=e.target.value;
+  if(f==='rate') tr.querySelector('.p-a').textContent=payCalc(r).a;
+});
+$('payBody').addEventListener('change',e=>{
+  const tr=e.target.closest('tr[data-i]'), f=e.target.dataset.f; if(!tr) return;
+  if(f==='email'||f==='from'||f==='to'){const r=pays[tr.dataset.i]; r[f]=e.target.value; previewPay(r)}
+});
+$('payBody').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-p]'); if(!b) return;
+  const i=Number(b.closest('tr').dataset.i), r=pays[i], act=b.dataset.p;
+  if(act==='edit'){r.orig=Object.assign({},r); r.edit=true; renderPay()}
+  else if(act==='cancel'){ if(r.id) pays[i]=r.orig; else pays.splice(i,1); renderPay() }
+  else if(act==='refresh'){r.hours=r.currentHours; r.refresh=true; renderPay()}
+  else if(act==='save'){
+    if(!r.from||!r.to) return toast('Choose a From date and a To date.','err');
+    if(r.from>r.to) return toast('The From date must be on or before the To date.','err');
+    if(r.rate===''||!(Number(r.rate)>=0)) return toast('Enter the price per hour.','err');
+    r.busy=true; renderPay();
+    try{
+      const res=await call('savePayment',{id:r.id,email:r.email,from:r.from,to:r.to,rate:r.rate,status:r.status,paidOn:r.paidOn,refresh:!!r.refresh});
+      const at=pays.indexOf(r); if(at>=0) pays[at]=res.row;
+      toast(res.message,'ok');
+    }catch(err){r.busy=false; toast(err.message,'err')}
+    renderPay();
+  }
+});
+
 /* ---- Password change, sign in, sign out ---- */
 $('pinLink').addEventListener('click',()=>{closeMenu();$('pOld').value='';$('pNew').value='';$('pinDlg').showModal()});
 $('pCancel').addEventListener('click',()=>$('pinDlg').close());
@@ -1223,7 +1401,7 @@ $('pSave').addEventListener('click',async()=>{
   b.disabled=false;
 });
 function signOut(){
-  store.del('tr_token'); TOKEN=''; ME=null; reportLoaded=false; closeMenu();
+  store.del('tr_token'); TOKEN=''; ME=null; reportLoaded=false; pays=[]; totalMs=null; showSub(false); closeMenu();
   $('app').hidden=true; if($('manual').open)$('manual').close(); ['bulk','hol','sch'].forEach(id=>{if($(id).open)$(id).close()}); if($('pinDlg').open)$('pinDlg').close();
   $('login').hidden=false; $('lPin').value='';
 }
@@ -1250,7 +1428,7 @@ async function enter(){
   ME=d.user; skew=d.nowMs-Date.now(); employees=d.employees||[];
   const ini=String(ME.name).trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
   $('avatar').textContent=ini; $('mName').textContent=ME.name; $('mRole').textContent=ME.admin?'Administrator':'Employee';
-  $('tab3').hidden=!ME.admin; $('tab4').hidden=!ME.admin; $('mEmpWrap').hidden=!ME.admin; $('fEmpWrap').hidden=!ME.admin; $('bEmpWrap').hidden=!ME.admin; $('openHol').hidden=!ME.admin; $('sEmpWrap').hidden=!ME.admin;
+  $('tab3').hidden=!ME.admin; $('tab4').hidden=!ME.admin; $('mEmpWrap').hidden=!ME.admin; $('fEmpWrap').hidden=!ME.admin; $('bEmpWrap').hidden=!ME.admin; $('openHol').hidden=!ME.admin; $('rateSave').hidden=!ME.admin; $('sEmpWrap').hidden=!ME.admin;
   if(ME.admin) fillEmployeeSelects();
   $('login').hidden=true; $('app').hidden=false;
   showTab(1); tick(); if(!window._tk) window._tk=setInterval(tick,1000);
